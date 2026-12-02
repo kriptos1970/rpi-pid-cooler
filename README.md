@@ -16,6 +16,12 @@
 
 </div>
 
+> **Vibe coding project.** This repository was built through an AI-assisted,
+> conversational development workflow (vibe coding). The implementation, tests,
+> documentation and repository setup were produced in dialogue with an AI
+> assistant and reviewed, tested and validated by the maintainer. See
+> [Provenance and credits](#provenance-and-credits).
+
 ## What it does
 
 RPi Fan PID reads the Raspberry Pi CPU temperature, runs a cooling PID, and
@@ -252,6 +258,30 @@ Hardware behaviour cannot be verified in CI. The on-device checks are:
 
 The historical on-device and packaging checks are recorded in
 [`docs/VERIFICATION.md`](docs/VERIFICATION.md).
+
+## Provenance and credits
+
+The add-on was built by taking requirements, tuning values and repository
+conventions from these projects:
+
+| Project | What was used |
+|---|---|
+| [kriptos1970/simple_cooler_heater_pid](https://github.com/kriptos1970/simple_cooler_heater_pid) | The previous HACS integration that this add-on replaces: the cooling-PID approach and the tuning already used on the device (setpoint 48, Kp 1.3, Ki 0.1, Kd 0.6, 10 s sample time, 20–100 % output, 60 % startup). The fan/GPIO layout comes from the previous HACS + `pigpio` add-on installation. |
+| [bvweerd/simple_pid_controller](https://github.com/bvweerd/simple_pid_controller) | Upstream project of the previous integration; original PID concepts and the basis for the cooling-mode approach. |
+| [kriptos1970/opencode-ha](https://github.com/kriptos1970/opencode-ha) and [kriptos1970/verdant-ha](https://github.com/kriptos1970/verdant-ha) | Repository conventions: bilingual README, MIT license, CI, Dependabot, issue and pull-request templates, docs layout. |
+| [joan2937/pigpio](https://github.com/joan2937/pigpio) | pigpio daemon and PWM backends used by the add-on. |
+| [simple-pid](https://pypi.org/project/simple-pid/) | PID implementation used by the controller. |
+| [paho-mqtt](https://pypi.org/project/paho-mqtt/) | MQTT client used for discovery and state publishing. |
+| [Home Assistant add-on documentation](https://developers.home-assistant.io/docs/add-ons/) | Add-on structure, `config.yaml`/`build.yaml`, s6 services, Supervisor MQTT service and API access. |
+
+The logo was supplied by the maintainer. No screenshots, options or
+credentials from the live Home Assistant installation were included.
+
+**Vibe coding:** the project was developed through AI-assisted, conversational
+iteration. The maintainer defined the requirements, provided the hardware
+context and reviewed the result; the AI assistant produced the implementation,
+tests, documentation and repository setup. Hardware behaviour still has to be
+verified on the Raspberry Pi as described above.
 
 ## Safety
 

@@ -9,6 +9,10 @@ Pi with a PID and publishes three read-only sensors through MQTT discovery.
 - Fail-safe raises the fan to 100 % when the CPU temperature is unavailable.
 - No HACS integration and no `pigpio` port exposed on the LAN.
 
+> **Vibe coding project.** Built with an AI-assisted, conversational workflow.
+> See the main README for
+> [provenance and credits](../README.md#provenance-and-credits).
+
 ## Install
 
 1. Home Assistant → **Settings → Add-ons → Add-on Store**.
