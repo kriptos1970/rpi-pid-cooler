@@ -23,7 +23,7 @@ Host: macOS, Python 3.13, Docker 29.9.2 (aarch64)
 | MQTT retained state | local Mosquitto 2 + publisher + late subscriber | 7 retained messages: 3 discovery, 3 state, 1 availability; `MQTT-RETAINED-OK` |
 | pigpio failure path | controller in image without pigpiod | waits up to 10 s for the port, logs `pigpio unavailable at startup` and retries every 2 s; SIGTERM stops cleanly |
 | Orphan cleanup | HA MCP `ha_remove_entity` | 2 removed; both return `ENTITY_NOT_FOUND` on re-read |
-| Brand assets | `rpi_fan_pid/icon.png`, `rpi_fan_pid/logo.png` | Present and rendered by the add-on store |
+| Brand assets | `rpi_fan_pid/icon.png`, `rpi_fan_pid/logo.png` | Present; used by the add-on store and README |
 
 ## Code hygiene (2026-12-01)
 
