@@ -108,7 +108,7 @@ overlay normally ends up on the software fallback; that is expected.
 | Fan speed | `rpi_fan_pid/fan_speed` |
 | CPU temperature | `rpi_fan_pid/cpu_temperature` |
 | Status | `rpi_fan_pid/status` |
-| Discovery prefix | `homeassistant` (configurable through `MQTT_DISCOVERY_PREFIX`) |
+| Discovery prefix | `homeassistant` |
 
 The MQTT broker credentials are supplied by the Supervisor through the
 `mqtt:need` service and are never stored in the add-on options or in this

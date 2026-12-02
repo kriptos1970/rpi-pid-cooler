@@ -113,7 +113,7 @@ software; è il comportamento atteso.
 | Velocità ventola | `rpi_fan_pid/fan_speed` |
 | Temperatura CPU | `rpi_fan_pid/cpu_temperature` |
 | Stato | `rpi_fan_pid/status` |
-| Prefisso discovery | `homeassistant` (configurabile con `MQTT_DISCOVERY_PREFIX`) |
+| Prefisso discovery | `homeassistant` |
 
 Le credenziali del broker MQTT sono fornite dal Supervisor tramite il servizio
 `mqtt:need` e non vengono mai salvate nelle opzioni dell'add-on né in questo
