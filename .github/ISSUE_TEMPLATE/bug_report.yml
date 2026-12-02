@@ -1,0 +1,81 @@
+name: Bug report
+description: Report something that does not work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not include MQTT passwords, Home Assistant
+        tokens, `/data/options.json`, or other credentials from a real
+        installation.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the add-on with ...
+        2. Wait for ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Add-on startup or options
+        - Temperature reading
+        - PWM output (sysfs, hardware or software)
+        - PID behaviour
+        - Fail-safe
+        - MQTT discovery or entities
+        - Home Assistant restart
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Add-on version
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Raspberry Pi model, architecture, Home Assistant version and fan model.
+      placeholder: "Raspberry Pi 4, aarch64, HAOS 16.x, Noctua NF-A4x10 5V PWM"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant add-on log
+      description: Remove credentials and personal data before pasting.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed credentials and personal data from the report.
+          required: true

@@ -1,0 +1,12 @@
+#!/command/with-contenv bashio
+set -e
+
+export MQTT_HOST="$(bashio::services mqtt 'host')"
+export MQTT_PORT="$(bashio::services mqtt 'port')"
+export MQTT_USERNAME="$(bashio::services mqtt 'username')"
+export MQTT_PASSWORD="$(bashio::services mqtt 'password')"
+export OPTIONS_PATH="/data/options.json"
+export PYTHONUNBUFFERED="1"
+
+cd /app
+exec /opt/venv/bin/python3 -m controller.main

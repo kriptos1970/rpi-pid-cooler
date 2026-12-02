@@ -1,0 +1,11 @@
+#!/command/with-contenv bashio
+set -e
+
+options="$(bashio::config 'pigpiod_options' '')"
+
+bashio::log.info "Starting pigpiod (${options:-no extra options})"
+# -g foreground for s6, -f disable fifo.
+# The add-on does not publish a port, so the socket stays inside the
+# container network; -l is intentionally not used.
+# shellcheck disable=SC2086
+exec pigpiod -g -f ${options}
